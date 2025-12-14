@@ -17,6 +17,42 @@ It works like a multi-agent development team that can take a natural language re
 
 ---
 
+## 🧰 Tech Stack
+
+### Backend
+- **FastAPI** – High-performance backend server for handling prompt requests, agent orchestration, and code generation.
+- **Python 3.10+** – Core language used for backend logic and agent workflows.
+
+### Frontend
+- **Streamlit** – Web-based UI for entering prompts, triggering code generation, previewing outputs, and downloading generated projects as ZIP files.
+
+### AI & Agent Framework
+- **LangGraph** – Orchestrates the multi-agent workflow (Planner → Architect → Coder).
+- **LangChain** – Provides LLM abstractions, prompt templates, and agent utilities.
+- **Groq Cloud** – High-speed LLM inference for planning and code generation.
+
+### Tooling & Utilities
+- **uv** – Fast Python package manager and virtual environment manager.
+- **python-dotenv** – Environment variable management.
+- **UUID (Python stdlib)** – Unique project identification.
+- **zipfile (Python stdlib)** – Packaging generated projects into downloadable ZIP archives.
+
+### Server & Communication
+- **Uvicorn** – ASGI server for running the FastAPI backend.
+- **REST APIs** – Communication between Streamlit frontend and FastAPI backend.
+
+---
+
+## 🔁 Application Flow
+
+1. User enters a prompt in the **Streamlit** interface  
+2. The prompt is sent to the **FastAPI** backend  
+3. **LangGraph agents** collaboratively plan and generate the project  
+4. Files are written to disk in an isolated workspace  
+5. The project is packaged into a ZIP file and returned for download  
+
+---
+
 ## 🚀 Getting Started
 ### Prerequisites
 - Make sure you have uv installed, follow the instructions [here](https://docs.astral.sh/uv/getting-started/installation/) to install it.
